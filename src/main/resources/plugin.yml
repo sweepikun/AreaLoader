@@ -1,0 +1,51 @@
+name: AreaLoader
+version: ${version}
+main: cn.popcraft.arealoader.AreaLoader
+api-version: 1.17
+author: Popcraft
+description: A plugin that allows players to keep chunks loaded / 允许玩家保持区块常加载的插件
+
+commands:
+  arealoader:
+    description: Main command for AreaLoader / AreaLoader主命令
+    usage: |
+      (简写: /al, /chunkloader)
+      /arealoader load - 加载当前区块 (Load current chunk)
+      /arealoader unload [force] - 卸载当前区块 (Unload current chunk)
+      /arealoader list - 查看已加载区块 (List loaded chunks)
+      /arealoader info - 查看区块信息 (Show chunk info)
+      /arealoader reload - 重载配置 (Reload config)
+      /arealoader groups - 查看权限组 (List permission groups)
+    aliases: [al, chunkloader]
+    permission: arealoader.use
+  chunkload:
+    description: Load the current chunk / 加载当前区块
+    usage: /<command> - 加载你当前所在的区块
+    permission: arealoader.load
+  chunkunload:
+    description: Unload the current chunk / 卸载当前区块
+    usage: /<command> - 卸载你当前所在的区块
+    permission: arealoader.unload
+
+permissions:
+  arealoader.use:
+    description: Allows use of basic AreaLoader commands / 允许使用基本AreaLoader命令
+    default: true
+  arealoader.load:
+    description: Allows loading chunks / 允许加载区块
+    default: true
+  arealoader.unload:
+    description: Allows unloading own chunks / 允许卸载自己的区块
+    default: true
+  arealoader.unload.others:
+    description: Allows unloading other players' chunks / 允许卸载其他玩家的区块
+    default: op
+  arealoader.admin:
+    description: Admin permissions / 管理员权限
+    default: op
+  arealoader.reload:
+    description: Allows reloading config / 允许重载配置
+    default: op
+  arealoader.bypass:
+    description: Bypass chunk limit / 绕过区块限制
+    default: op

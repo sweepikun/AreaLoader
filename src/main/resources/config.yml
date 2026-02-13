@@ -1,0 +1,47 @@
+# AreaLoader Configuration / AreaLoader 配置文件
+
+# Default chunk quota for players without any permission group
+# 没有任何权限组的玩家默认区块额度
+default-quota: 1
+
+# Save chunk data when unloading
+# 卸载时保存区块数据
+save-on-unload: true
+
+# Keep chunks loaded across server restarts
+# 服务器重启后保持区块加载
+persist-across-restarts: true
+
+# Permission Groups Configuration / 权限组配置
+# Players with higher priority groups will use that group's quota
+# 拥有更高优先级权限组的玩家将使用该组的额度
+# Priority: higher number = higher priority / 优先级：数字越大优先级越高
+permission-groups:
+  # 默认组 - 所有玩家
+  default:
+    permissions:
+      - "arealoader.group.default"
+    quota: 1          # 区块额度
+    priority: 0       # 优先级
+  # VIP组 - VIP玩家
+  vip:
+    permissions:
+      - "arealoader.group.vip"
+    quota: 3
+    priority: 10
+  # 高级组 - 高级玩家
+  premium:
+    permissions:
+      - "arealoader.group.premium"
+    quota: 5
+    priority: 20
+  # 管理员组
+  admin:
+    permissions:
+      - "arealoader.group.admin"
+    quota: 10
+    priority: 30
+
+# Persisted chunks (managed by plugin, do not edit manually)
+# 持久化区块（由插件管理，请勿手动编辑）
+chunks: {}
